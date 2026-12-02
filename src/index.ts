@@ -145,8 +145,11 @@ export class Connector implements ExtendedConnectorInterface {
                     emptyLineCount: undefined,
                     invalidFieldLengthCount: undefined,
                     isComplete,
+                    issueCount: undefined, // No parser reads these items, so there are no records one could fail to read.
+                    issues: [],
                     lineCount: undefined,
                     recordCount,
+                    replacementCharacterCount: undefined, // No text is decoded.
                     sourceWaitDuration: undefined
                 },
                 hasHeaders: false // A table's columns are named by the database, not by a header record.
@@ -311,8 +314,11 @@ export class Connector implements ExtendedConnectorInterface {
                 emptyLineCount: undefined,
                 invalidFieldLengthCount: undefined,
                 isComplete,
+                issueCount: undefined, // No parser reads these items, so there are no records one could fail to read.
+                issues: [],
                 lineCount: undefined,
                 recordCount: records.length,
+                replacementCharacterCount: undefined, // No text is decoded.
                 sourceWaitDuration: undefined
             },
             sampleConfig: { hasHeaders: false, issues: [], parsedRecords, size: undefined, text: undefined },
