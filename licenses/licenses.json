@@ -1,23 +1,9 @@
 {
-    "@dpuse/dpuse-shared@1.0.262": {
-        "licenses": "MIT",
-        "repository": "https://github.com/dpuse/dpuse-shared",
-        "publisher": "Jonathan Terrell",
-        "path": "node_modules/@dpuse/dpuse-shared",
-        "licenseFile": "downloads/@dpuse/dpuse-shared@1.0.262-LICENSE.txt"
-    },
     "dexie@4.4.7": {
         "licenses": "Apache-2.0",
         "repository": "https://github.com/dexie/Dexie.js",
         "publisher": "David Fahlander",
         "path": "node_modules/dexie",
         "licenseFile": "downloads/dexie@4.4.7-LICENSE.txt"
-    },
-    "valibot@1.5.0": {
-        "licenses": "MIT",
-        "repository": "https://github.com/open-circle/valibot",
-        "publisher": "Fabian Hiller",
-        "path": "node_modules/valibot",
-        "licenseFile": "downloads/valibot@1.5.0-LICENSE.txt"
     }
 }
