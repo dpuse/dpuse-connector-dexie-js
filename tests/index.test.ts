@@ -38,8 +38,10 @@ const RECORDS_COLUMN_CONFIGS: ObjectColumnConfig[] = [{ dataSubtypeId: 'integer'
 const CONNECTOR_ACTION_NAMES = Object.keys({
     auditObjectContent: true,
     closeStore: true,
+    createFolder: true,
     createObject: true,
     describeConnection: true,
+    dropFolder: true,
     dropObject: true,
     findObject: true,
     getInfo: true,
@@ -54,8 +56,10 @@ const CONNECTOR_ACTION_NAMES = Object.keys({
     previewObject: true,
     queryRecords: true,
     removeRecords: true,
+    renameNode: true,
     retrieveRecords: true,
-    upsertRecords: true
+    upsertRecords: true,
+    writeObjectContent: true
 } satisfies Record<ConnectorActionName, true>);
 
 // The actions that take the request's signal, each started on a table that exists, so only the abort can stop it.
