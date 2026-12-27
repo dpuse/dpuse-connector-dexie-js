@@ -4,9 +4,9 @@ import { Dexie } from 'dexie';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 // ── DPUse Framework
-import type { StoreRecord } from '@dpuse/dpuse-shared';
-import type { AuditObjectContentOptions, ConnectorActionName, ConnectorUtilities, CreateObjectOptions, LoadObjectRecordsOptions } from '@dpuse/dpuse-shared';
-import type { ObjectColumnConfig, QueryRecordsOptions, RetrieveRecordsChunk, RetrieveRecordsOptions, RetrieveRecordsSummary } from '@dpuse/dpuse-shared';
+import type { AuditObjectContentOptions, ConnectorActionName, CreateObjectOptions, LoadObjectRecordsOptions } from '@dpuse/dpuse-shared';
+import type { ObjectColumnConfig, QueryRecordsOptions, ReaderSharedInterface, RetrieveRecordsChunk, RetrieveRecordsOptions } from '@dpuse/dpuse-shared';
+import type { RetrieveRecordsSummary, StoreRecord } from '@dpuse/dpuse-shared';
 
 // ── Local Framework
 import config from '~/config.json';
@@ -19,6 +19,16 @@ interface Action {
     name: string;
     start: (connector: Connector, signal?: AbortSignal) => Promise<unknown>; // 'signal' stands in for the one the engine adds to a request the app names.
 }
+
+// ── Mocks ────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+// The shared reader library is loaded from its URL in the app. Here 'createConnector' says what it holds.
+const readerShared = vi.hoisted((): { current: object } => ({ current: {} }));
+
+vi.mock('@dpuse/dpuse-shared', async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    loadReaderShared: vi.fn(() => Promise.resolve(readerShared.current))
+}));
 
 // ── Constants ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -301,12 +311,12 @@ describe('Connector', () => {
 
             const { chunks, summary } = await readRetrieval(connector, buildRetrieveOptions({ chunkSize: 1000, path: '/dpuse-store/dataView1' }));
 
-            expect(chunks.map((chunk) => [chunk.records.length, chunk.typeId === 'storeRecordArray' ? chunk.totalRecordCount : undefined])).toEqual([
+            expect(chunks.map((chunk) => (chunk.typeId === 'storeRecordArray' ? [chunk.records.length, chunk.totalRecordCount] : []))).toEqual([
                 [1000, 2500],
                 [1000, 2500],
                 [500, 2500]
             ]);
-            expect(chunks.flatMap((chunk) => chunk.records)).toEqual(numberRecords(0, 2500));
+            expect(chunks.flatMap((chunk) => (chunk.typeId === 'storeRecordArray' ? chunk.records : []))).toEqual(numberRecords(0, 2500));
             expect(summary).toEqual({ recordCount: 2500 });
         });
 
@@ -702,9 +712,11 @@ describe('Connector', () => {
 
 // ── Helpers ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-// Type inference and the column auditor have their own tests, so here they only record what the connector hands them.
-function createConnector(connectorUtilities: Partial<ConnectorUtilities> = {}): Connector {
-    const connector = new Connector(connectorUtilities as ConnectorUtilities, []);
+// Type inference and the column auditor have their own tests in the shared reader library, so here they only record
+// what the connector hands them.
+function createConnector(readerSharedFunctions: Partial<ReaderSharedInterface> = {}): Connector {
+    readerShared.current = readerSharedFunctions;
+    const connector = new Connector({ hasReadableStreamTransferSupport: () => false, isLogged: false }, []);
     connectors.push(connector);
     return connector;
 }
@@ -783,7 +795,7 @@ async function readRetrieval(connector: Connector, options: RetrieveRecordsOptio
 
 async function retrieveAll(connector: Connector, path = PEOPLE_PATH): Promise<StoreRecord[]> {
     const { chunks } = await readRetrieval(connector, buildRetrieveOptions({ path }));
-    return chunks.flatMap((chunk) => chunk.records as StoreRecord[]);
+    return chunks.flatMap((chunk) => (chunk.typeId === 'storeRecordArray' ? chunk.records : [])); // A store hands over the records it holds, already typed.
 }
 
 // A source's chunks, handed over a turn apart as a source reading a stream does, failing after the last when 'failure'

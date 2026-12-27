@@ -40,7 +40,7 @@ import type {
     ToolConfig,
     UpsertRecordsOptions
 } from '@dpuse/dpuse-shared';
-import { ConnectorError, convertStoreRecordToParsedRecord, normalizeToError, resolveRequestSignal } from '@dpuse/dpuse-shared';
+import { ConnectorError, convertStoreRecordToParsedRecord, loadReaderShared, normalizeToError, resolveRequestSignal } from '@dpuse/dpuse-shared';
 
 // ── Local Framework
 import { checkCount, queryStoreRecords } from '@/dexieStore';
@@ -88,14 +88,12 @@ const DEFAULT_RETRIEVE_CHUNK_SIZE = 10_000;
 // Reads and writes IndexedDB databases through Dexie, and keeps data views for investigation as a store. Every tab can
 // open the same database, so the store is never held by one tab.
 export class Connector implements ExtendedConnectorInterface {
-    private readonly connectorUtilities: ConnectorUtilities;
     private readonly schemaChanges: Map<string, Promise<unknown>>; // Each database's latest schema change, which the next one waits for.
     private storeIsOpen: boolean;
     private readonly toolConfigs;
     containers: Record<string, Dexie>;
 
-    constructor(connectorUtilities: ConnectorUtilities, toolConfigs: ToolConfig[]) {
-        this.connectorUtilities = connectorUtilities;
+    constructor(_connectorUtilities: ConnectorUtilities, toolConfigs: ToolConfig[]) {
         this.schemaChanges = new Map();
         this.storeIsOpen = false;
         this.toolConfigs = toolConfigs;
@@ -119,7 +117,8 @@ export class Connector implements ExtendedConnectorInterface {
             const { containerId, nodeId } = this.establishObjectIdentifiers(options.path);
             const container = await this.establishContainer(containerId);
             const tableReader = await establishTableReader(container.table<Record<string, unknown>>(nodeId));
-            const columnAuditor = this.connectorUtilities.constructColumnAuditor(false, constructDeclaredColumnConfigs(tableReader.layout));
+            const { constructColumnAuditor } = await loadReaderShared(this.toolConfigs);
+            const columnAuditor = constructColumnAuditor(false, constructDeclaredColumnConfigs(tableReader.layout));
             const totalRecordCount = await tableReader.countRecords();
             let recordCount = 0;
             let isComplete = true;
@@ -303,7 +302,8 @@ export class Connector implements ExtendedConnectorInterface {
         const totalCount = await tableReader.countRecords();
         const parsedRecords = records.map((record) => convertStoreRecordToParsedRecord(record));
         const isComplete = records.length === totalCount;
-        const { columnConfigs } = this.connectorUtilities.inferDataTypes(parsedRecords, false, constructDeclaredColumnConfigs(tableReader.layout), isComplete);
+        const { inferDataTypes } = await loadReaderShared(this.toolConfigs);
+        const { columnConfigs } = inferDataTypes(parsedRecords, false, constructDeclaredColumnConfigs(tableReader.layout), isComplete);
         return {
             contentAuditConfig: {
                 asAt,
