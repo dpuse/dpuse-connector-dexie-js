@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "0.14.0",
-    "generatedAt": "2026-12-19T16:35:17.103Z",
+    "generatedAt": "2026-12-27T15:53:07.019Z",
     "integration": "vite",
     "sources": false,
     "gzip": true,
@@ -21,8 +21,8 @@
       "name": "[unassigned]",
       "type": "other",
       "format": "other",
-      "uncompressed": 23453,
-      "gzip": 816,
+      "uncompressed": 25431,
+      "gzip": 749,
       "brotli": 0,
       "parent": "dist/dpuse-connector-dexie-js.es.js"
     },
@@ -30,8 +30,8 @@
       "kind": "asset",
       "name": "dist/dpuse-connector-dexie-js.es.js",
       "type": "script",
-      "uncompressed": 167164,
-      "gzip": 43686,
+      "uncompressed": 169856,
+      "gzip": 44212,
       "brotli": 0
     },
     {
@@ -39,15 +39,15 @@
       "name": "node_modules/@dpuse/dpuse-shared/dist/dpuse-shared.es.js",
       "type": "script",
       "format": "esm",
-      "uncompressed": 79754
+      "uncompressed": 84844
     },
     {
       "kind": "chunk",
       "name": "node_modules/@dpuse/dpuse-shared/dist/dpuse-shared.es.js",
       "type": "script",
       "format": "esm",
-      "uncompressed": 9549,
-      "gzip": 2918,
+      "uncompressed": 10588,
+      "gzip": 3269,
       "brotli": 0,
       "parent": "dist/dpuse-connector-dexie-js.es.js"
     },
@@ -63,8 +63,8 @@
       "name": "node_modules/dexie/dist/dexie.js",
       "type": "script",
       "format": "cjs",
-      "uncompressed": 115190,
-      "gzip": 33712,
+      "uncompressed": 114839,
+      "gzip": 33883,
       "brotli": 0,
       "parent": "dist/dpuse-connector-dexie-js.es.js"
     },
@@ -80,8 +80,8 @@
       "name": "node_modules/dexie/import-wrapper.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 387,
-      "gzip": 290,
+      "uncompressed": 448,
+      "gzip": 325,
       "brotli": 0,
       "parent": "dist/dpuse-connector-dexie-js.es.js"
     },
@@ -97,8 +97,8 @@
       "name": "src/dexieStore.ts",
       "type": "script",
       "format": "esm",
-      "uncompressed": 3801,
-      "gzip": 1376,
+      "uncompressed": 3813,
+      "gzip": 1380,
       "brotli": 0,
       "parent": "dist/dpuse-connector-dexie-js.es.js"
     },
@@ -107,15 +107,15 @@
       "name": "src/index.ts",
       "type": "script",
       "format": "esm",
-      "uncompressed": 22687
+      "uncompressed": 22740
     },
     {
       "kind": "chunk",
       "name": "src/index.ts",
       "type": "script",
       "format": "esm",
-      "uncompressed": 13401,
-      "gzip": 3924,
+      "uncompressed": 13344,
+      "gzip": 3941,
       "brotli": 0,
       "parent": "dist/dpuse-connector-dexie-js.es.js"
     },
@@ -131,8 +131,8 @@
       "name": "src/packedRecords.ts",
       "type": "script",
       "format": "esm",
-      "uncompressed": 1383,
-      "gzip": 651,
+      "uncompressed": 1393,
+      "gzip": 664,
       "brotli": 0,
       "parent": "dist/dpuse-connector-dexie-js.es.js"
     }
