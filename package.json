@@ -1,6 +1,6 @@
 {
     "name": "@dpuse/dpuse-connector-dexie-js",
-    "version": "1.0.141",
+    "version": "1.0.142",
     "private": false,
     "description": "Provides access to local Dexie.js (IndexedDB) databases in the browser.",
     "license": "MIT",
@@ -72,7 +72,7 @@
         "eslint": "^10.17.0",
         "fake-indexeddb": "^6.2.9",
         "prettier": "^3.10.3",
-        "sonda": "^0.14.0",
+        "sonda": "^0.15.0",
         "typescript": "^6.0.3",
         "vite": "^8.4.6",
         "vite-plugin-dts": "^5.1.2",
